@@ -1,0 +1,92 @@
+column,group,description,use_for_training
+row_id,meta,Row number across the whole dataset,no
+run_id,meta,Capture file the packet came from; use as the group for GroupKFold,no
+frame_no,meta,Frame number inside the original pcapng (matches Wireshark No.),no
+timestamp,meta,"Capture time, Unix epoch seconds (unchanged from pcap)",no
+rel_time,meta,Seconds since the first packet of the same capture,no
+src_mac,identity - drop for ML,Ethernet source MAC,no
+dst_mac,identity - drop for ML,Ethernet destination MAC,no
+src_ip,identity - drop for ML,IPv6 source address,no
+dst_ip,identity - drop for ML,IPv6 destination address,no
+eth_type,meta,EtherType (0x86dd = IPv6),no
+icmpv6_checksum,meta,ICMPv6 checksum as captured,no
+ns_na_target,identity - drop for ML,Target address in NS/NA,no
+opt_src_lladdr,identity - drop for ML,Source Link-Layer Address option value (NS/RS/RA),no
+opt_tgt_lladdr,identity - drop for ML,Target Link-Layer Address option value (NA),no
+ra_prefix,identity - drop for ML,Prefix(es) advertised in RA Prefix Information options; ; separated,no
+echo_id,leaky - drop for ML,ICMPv6 Echo identifier; differs per ping session so it reveals the capture,no
+echo_seq,leaky - drop for ML,ICMPv6 Echo sequence number,no
+frame_len,packet,Frame length in bytes,yes
+ipv6_payload_len,packet,IPv6 Payload Length field,yes
+hop_limit,packet,IPv6 Hop Limit (NDP must be 255),yes
+next_header,packet,IPv6 Next Header (58 = ICMPv6),yes
+traffic_class,packet,IPv6 Traffic Class,yes
+flow_label,packet,IPv6 Flow Label,yes
+icmpv6_type,packet,"ICMPv6 type (133 RS, 134 RA, 135 NS, 136 NA, 128/129 Echo)",yes
+icmpv6_code,packet,ICMPv6 code,yes
+msg_type,packet (categorical),Message name from icmpv6_type,yes
+src_addr_kind,packet (categorical),"Source address class: link_local, ula, global, unspecified, multicast...",yes
+dst_addr_kind,packet (categorical),"Destination class: all_nodes, solicited_node, link_local, ula...",yes
+dst_is_multicast,packet,1 if destination is multicast,yes
+hop_limit_is_255,packet,1 if Hop Limit = 255,yes
+target_is_src_ip,packet,NS/NA: 1 if target equals the sender IP,yes
+na_flag_R,packet,NA Router flag,yes
+na_flag_S,packet,NA Solicited flag,yes
+na_flag_O,packet,NA Override flag,yes
+opt_lladdr_matches_eth_src,binding,1 if the link-layer option equals the Ethernet source MAC,yes
+ra_cur_hop_limit,packet,RA Cur Hop Limit,yes
+ra_flag_M,packet,RA Managed flag,yes
+ra_flag_O,packet,RA Other-config flag,yes
+ra_flag_H,packet,RA Home Agent flag,yes
+ra_prf,packet,"RA default router preference (0 med, 1 high, 3 low)",yes
+ra_router_lifetime,packet,"RA Router Lifetime, seconds (0 = not a default router)",yes
+ra_reachable_time,packet,"RA Reachable Time, ms",yes
+ra_retrans_timer,packet,"RA Retrans Timer, ms",yes
+ra_num_prefix_opts,packet,Number of Prefix Information options in the RA,yes
+ra_prefix_len,packet,Prefix length of first prefix option,yes
+ra_prefix_flag_L,packet,On-link flag of first prefix,yes
+ra_prefix_flag_A,packet,Autonomous (SLAAC) flag of first prefix,yes
+ra_prefix_valid_lt,packet,"Valid lifetime of first prefix, s",yes
+ra_prefix_preferred_lt,packet,"Preferred lifetime of first prefix, s",yes
+ra_mtu,packet,RA MTU option value,yes
+echo_data_len,packet,Echo payload length in bytes,yes
+binding_status,binding (categorical),"Link-wide IP-MAC binding check, chronological across captures: new / match / mismatch / n/a",yes
+binding_match,binding,1 if source IP is claimed by the same MAC that first used it,yes
+binding_mismatch,binding,1 if source IP was first seen with a different MAC,yes
+macs_seen_for_src_ip,binding,How many different MACs have claimed this source IP so far,yes
+ips_seen_for_src_mac,binding,How many different source IPs this MAC has used so far,yes
+iat_src,behaviour,Seconds since the previous packet from the same source MAC,yes
+iat_src_same_type,behaviour,Seconds since the previous packet of the same message type from the same MAC,yes
+src_pkts_1s,behaviour (window),"Packets from this source MAC in the last 1 s, including this packet (backward window)",yes
+src_rate_1s,behaviour (window),"Packets per second from this source MAC in the last 1 s, including this packet (backward window)",yes
+src_same_type_1s,behaviour (window),"Packets of the same message type from this MAC in the last 1 s, including this packet (backward window)",yes
+src_ra_1s,behaviour (window),"RAs from this MAC in the last 1 s, including this packet (backward window)",yes
+src_rs_1s,behaviour (window),"RSs from this MAC in the last 1 s, including this packet (backward window)",yes
+src_ns_1s,behaviour (window),"NSs from this MAC in the last 1 s, including this packet (backward window)",yes
+src_na_1s,behaviour (window),"NAs from this MAC in the last 1 s, including this packet (backward window)",yes
+src_echo_req_1s,behaviour (window),"Echo Requests from this MAC in the last 1 s, including this packet (backward window)",yes
+src_echo_rep_1s,behaviour (window),"Echo Replies from this MAC in the last 1 s, including this packet (backward window)",yes
+src_ns_na_ratio_1s,behaviour (window),"NS count / (NA count + 1) for this MAC in the last 1 s, including this packet (backward window)",yes
+src_unique_dst_1s,behaviour (window),"Distinct destination IPs from this MAC in the last 1 s, including this packet (backward window)",yes
+src_unique_src_ip_1s,behaviour (window),"Distinct source IPs used by this MAC (forged sources raise it) in the last 1 s, including this packet (backward window)",yes
+src_target_entropy_1s,behaviour (window),"Shannon entropy of NS/NA targets from this MAC in the last 1 s, including this packet (backward window)",yes
+src_dst_entropy_1s,behaviour (window),"Shannon entropy of destination IPs from this MAC in the last 1 s, including this packet (backward window)",yes
+src_pkts_5s,behaviour (window),"Packets from this source MAC in the last 5 s, including this packet (backward window)",yes
+src_rate_5s,behaviour (window),"Packets per second from this source MAC in the last 5 s, including this packet (backward window)",yes
+src_same_type_5s,behaviour (window),"Packets of the same message type from this MAC in the last 5 s, including this packet (backward window)",yes
+src_ra_5s,behaviour (window),"RAs from this MAC in the last 5 s, including this packet (backward window)",yes
+src_rs_5s,behaviour (window),"RSs from this MAC in the last 5 s, including this packet (backward window)",yes
+src_ns_5s,behaviour (window),"NSs from this MAC in the last 5 s, including this packet (backward window)",yes
+src_na_5s,behaviour (window),"NAs from this MAC in the last 5 s, including this packet (backward window)",yes
+src_echo_req_5s,behaviour (window),"Echo Requests from this MAC in the last 5 s, including this packet (backward window)",yes
+src_echo_rep_5s,behaviour (window),"Echo Replies from this MAC in the last 5 s, including this packet (backward window)",yes
+src_ns_na_ratio_5s,behaviour (window),"NS count / (NA count + 1) for this MAC in the last 5 s, including this packet (backward window)",yes
+src_unique_dst_5s,behaviour (window),"Distinct destination IPs from this MAC in the last 5 s, including this packet (backward window)",yes
+src_unique_src_ip_5s,behaviour (window),"Distinct source IPs used by this MAC (forged sources raise it) in the last 5 s, including this packet (backward window)",yes
+src_target_entropy_5s,behaviour (window),"Shannon entropy of NS/NA targets from this MAC in the last 5 s, including this packet (backward window)",yes
+src_dst_entropy_5s,behaviour (window),"Shannon entropy of destination IPs from this MAC in the last 5 s, including this packet (backward window)",yes
+capture_label,label,"File-level label, unchanged (Normal, RA-Flood, Rogue-RA, NS-NA-Spoofing, DDoS)",no
+pkt_role,label,attack / victim_response / background,no
+label,label,"Binary target: 1 attack, 0 normal",no
+label_name,label,attack / normal,no
+attack_type,label,"Multi-class target: Normal, RA-Flood, Rogue-RA, NS-NA-Spoofing, DDoS",no
